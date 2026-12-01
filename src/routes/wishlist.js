@@ -1,5 +1,5 @@
 import express from "express";
-import { auth } from "../../middleware/auth.js";
+import { auth, optionalAuth } from "../../middleware/auth.js";
 import {
   addToWishlist,
   getWishlist,
@@ -8,8 +8,8 @@ import {
 
 const router = express.Router();
 
-router.post("/create", auth, addToWishlist);
-router.get("/", auth, getWishlist);
-router.delete("/:productId", auth, removeFromWishlist);
+router.post("/create", optionalAuth, addToWishlist);
+router.get("/", optionalAuth, getWishlist);
+router.delete("/:productId", optionalAuth, removeFromWishlist);
 
 export default router;
